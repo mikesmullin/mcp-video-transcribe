@@ -61,7 +61,7 @@ GTA VI with the brain and a robot arm. Is this the future? ...
 
 ## Notes
 
-- yt-dlp resolution: `YTDLP_BIN` → installed `.whisper/venv/bin/yt-dlp` → bundled `./yt-dlp` → `PATH`.
+- yt-dlp resolution: `YTDLP_BIN` → installed `.whisper/venv/bin/yt-dlp` → `PATH`.
 - `WHISPER_TIMEOUT_MS` sets the download and inference deadline in ms (default 2 hours).
 - `WHISPER_HOME` changes the installation directory; `WHISPER_PYTHON` and `WHISPER_MODEL` override individual paths.
 - `WHISPER_DEVICE` can be `auto` (default), `cuda`, or `cpu`; `WHISPER_BATCH_SIZE` controls batched inference. The output reports the chosen device and transcription time (model loading and inference, excludes download).

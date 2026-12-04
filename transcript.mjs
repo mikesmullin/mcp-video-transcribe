@@ -104,11 +104,10 @@ function subscribe(entry, signal) {
   });
 }
 
-/** yt-dlp resolution: env override → installed binary → bundled binary → PATH. */
+/** yt-dlp resolution: env override → installed venv binary → PATH. */
 const YTDLP_CANDIDATES = [
   process.env.YTDLP_BIN,
   join(process.env.WHISPER_HOME || join(projectDir, '.whisper'), 'venv', 'bin', 'yt-dlp'),
-  join(projectDir, 'yt-dlp'),
 ];
 
 export function resolveYtdlp() {

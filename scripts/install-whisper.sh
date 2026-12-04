@@ -10,7 +10,11 @@ if [[ -z "$python" ]]; then
 fi
 "$python" -c 'import sys; assert (3,9) <= sys.version_info[:2] <= (3,13), "Whisper requires Python 3.9–3.13"'
 mkdir -p "$home"
-packages=('faster-whisper==1.2.1' 'av==17.0.1' 'ctranslate2==4.7.1' 'huggingface_hub>=0.34,<1.0' 'yt-dlp>=2025.1.1')
+# yt-dlp[default,deno]: the `default` extra ships yt-dlp-ejs (the JS challenge
+# solver scripts YouTube's n-parameter now requires), the `deno` extra ships the
+# deno runtime yt-dlp prefers. Pinned: the solver scripts are version-matched to
+# yt-dlp, and bun is deprecated as a runtime (see /etc/yt-dlp.conf in sbox-video).
+packages=('faster-whisper==1.2.1' 'av==17.0.1' 'ctranslate2==4.7.1' 'huggingface_hub>=0.34,<1.0' 'yt-dlp[default,deno]==2026.11.23')
 if [[ "$(uname -s)" == Linux && "${WHISPER_INSTALL_CUDA:-1}" != 0 ]]; then
   packages+=('nvidia-cublas-cu12' 'nvidia-cudnn-cu12==9.*')
 fi

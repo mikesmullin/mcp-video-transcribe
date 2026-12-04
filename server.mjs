@@ -6,7 +6,7 @@
  * it with a local Whisper Turbo model; caption tracks are never fetched.
  *
  * Env:
- *   YTDLP_BIN          — yt-dlp binary (default: .whisper venv, then ./yt-dlp, then PATH)
+ *   YTDLP_BIN          — yt-dlp binary (default: .whisper venv, then PATH)
  *   WHISPER_TIMEOUT_MS — download + inference deadline, ms (default 2 hours)
  */
 
